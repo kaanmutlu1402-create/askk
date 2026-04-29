@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi Ki Doğdun Sevgilim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #9c27b0;
+            --light-purple: #fdf7ff;
+            --text-color: #333;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Indie Flower', cursive;
+            background-color: var(--light-purple);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 400px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(156, 39, 176, 0.1);
+            z-index: 1;
+            border: 3px solid var(--primary-purple);
+            margin: 20px;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .love-letter {
+            font-size: 1.3rem;
+            line-height: 1.4;
+            text-align: left;
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        .photo-text {
+            font-size: 1.5rem;
+            color: var(--primary-purple);
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .btn {
+            background-color: var(--primary-purple);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            margin-top: 15px;
+        }
+
+        .photo-frame {
+            width: 100%;
+            border: 5px solid var(--primary-purple);
+            border-radius: 15px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: move linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes move {
+            from { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particle-container"></div>
+
+    <div class="container">
+        
+        <div id="screen1" class="screen active">
+            <h2 style="font-family: 'Montserrat'; font-size: 1.1rem;">BİR SÜRPRİZİN VAR! 💜</h2>
+            <div style="font-size: 80px; cursor: pointer; margin: 20px;" onclick="showScreen('screen2')">💌</div>
+            <p>Açmak için dokun</p>
+        </div>
+
+        <div id="screen2" class="screen">
+            <div class="love-letter">
+                "Hayatıma girdiğinden beri dünyanın en mutlu insanıyım kendi güzelliğini benim hayatımada yansıttın beni bu şekilde sevdiğin için sana teşekkür ediyorum içimdeki o küçük mutlu çocuğu sadece sen canlandırabiliyosun, seni o kadar çok seviyorum ki senden başka bişey düşünemiyorum hep böyle mutlu olalım senin yüzündeki gülümsemeyi dünyalara değişmem, birlikte yaşadığımız anılar, geçirdiğimiz zaman, gezip gördüğümüz yerler için inanılmaz mutluyum ve bunların hepsinin daha nice nicelerini yapmak için inanılmaz sabırsızım, birlikte geçireceğimiz nice nice gezip, görüp, eğlenip, gülüp ve en önemlisi birbirimizi deli gibi sevdiğimiz yıllarımız olsun. Seni her şeyden çok ama çoook ve hayatımın sonuna kadar sevicem iyi ki varsın iyi ki doğmuşsun ve iyi ki benimlesin seni koccaman öpüyorum aşkım benimmm"
+            </div>
+            <button class="btn" onclick="showScreen('screen3')">Devam et</button>
+        </div>
+
+        <div id="screen3" class="screen">
+            <div class="photo-frame"><img src="ask.JPG"></div>
+            <div class="photo-text">"En sevdiğimiz fotoğrafımız çünkü seninle her anda birlikte olmak benim başıma gelebilecek en güzel şey"</div>
+            <button class="btn" onclick="showScreen('screen4')">Devam et</button>
+        </div>
+
+        <div id="screen4" class="screen">
+            <div class="photo-frame"><img src="insta_ss.jpg"></div>
+            <div class="photo-text">"hayatımın başladığı an"</div>
+            <button class="btn" onclick="showScreen('screen5')">Devam et</button>
+        </div>
+
+        <div id="screen5" class="screen">
+            <div class="photo-frame"><img src="ilk_foto.JPG"></div>
+            <div class="photo-text">"ilk fotoğrafımız"</div>
+            <button class="btn" onclick="showScreen('screen6')">Devam et</button>
+        </div>
+
+        <div id="screen6" class="screen">
+            <div class="photo-frame"><img src="mistik_foto.JPG"></div>
+            <div class="photo-text">"o mistik fotoğraf"</div>
+            <button class="btn" onclick="showScreen('screen7')">Devam et</button>
+        </div>
+
+        <div id="screen7" class="screen">
+            <div class="photo-frame"><img src="image_2.png"></div>
+            <div class="photo-text">"gittiğimiz her ülkeden küçük anıları ilerde gülerek birbirimize anlatıcaz"</div>
+            <button class="btn" onclick="showScreen('screen8')">Devam et</button>
+        </div>
+
+        <div id="screen8" class="screen">
+            <div class="photo-frame"><img src="image_3.jpg"></div>
+            <div class="photo-text">"dünyanın en güzel görüntüsü"</div>
+            <button class="btn" onclick="showScreen('screen9')">Devam et</button>
+        </div>
+
+        <div id="screen9" class="screen">
+            <div class="photo-frame"><img src="image_4.jpg"></div>
+            <div class="photo-text">"dünyanın en iyi ressamı ve dünyanın en iyi arı çizimi"</div>
+            <button class="btn" onclick="showScreen('screen10')">Devam et</button>
+        </div>
+
+        <div id="screen10" class="screen">
+            <div class="photo-frame"><img src="image_5.jpg"></div>
+            <div class="photo-text">"sen yeterki bu şekilde gül senin için dünyadaki tüm çiçekleri tek tek toplarım"</div>
+            <button class="btn" onclick="showScreen('screen11')">Devam et</button>
+        </div>
+
+        <div id="screen11" class="screen">
+            <div class="photo-frame"><img src="biz.png"></div>
+            <div class="photo-text">"şu anda ve gelecekte birlikte olabiliriz ama ben seninle geçmiştede yan yana olalım istedim"</div>
+            <button class="btn" onclick="showScreen('screen12')">Devam et</button>
+        </div>
+
+        <div id="screen12" class="screen">
+            <div class="photo-text" style="font-size: 2rem;">"seni hayal bile edebileceğinden çok seviyorum iyi ki varsın iyi ki doğdun"</div>
+        </div>
+
+    </div>
+
+    <script>
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function createParticle() {
+            const container = document.getElementById('particle-container');
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const types = ['💜', '🌼'];
+            particle.textContent = types[Math.floor(Math.random() * types.length)];
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            container.appendChild(particle);
+            setTimeout(() => particle.remove(), 6000);
+        }
+        setInterval(createParticle, 400);
+    </script>
+</body>
+</html>
